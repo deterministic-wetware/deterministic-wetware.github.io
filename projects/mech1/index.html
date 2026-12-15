@@ -159,6 +159,10 @@ new GLTFLoader().parse(bytes.buffer, "", gltf => {
         rest.forEach(([o, p, q, s]) => { o.position.copy(p); o.quaternion.copy(q); o.scale.copy(s); });
       }
     });
+
+    // Start with the animation running.
+
+    document.getElementById("animate").click();
   }
   toggle("rotate", on => { controls.autoRotate = on; });
   toggle("wire", on => wireMats.forEach(m => { m.wireframe = on; }));

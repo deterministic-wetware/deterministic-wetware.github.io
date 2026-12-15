@@ -7,7 +7,7 @@ Static GitHub Pages site for Deterministic Wetware.
 - `index.html` — landing page (Articles, Games).
 - `projects/ai-defender/` — prebuilt game bundle (Vite output with hashed asset names). Don't hand-edit it; refresh it with `make update-ai-defender`. Its thumbnail `ai-defender.png` is copied from `assets/Ship-*.png` by the same target.
 - `projects/supply-cart/index.html` — stand-alone three.js model viewer (GLB embedded), copied from `../../Projects-15-10-2026/BlenderWithAI/out/supply_cart/viewer.html`. Don't hand-edit it; refresh it with `make update-supply-cart` (override with `SUPPLY_CART_SOURCE=...`). Its thumbnail `supply-cart.png` is a one-off 256px image cut from the model's `previews_tex/look_hero.png` (grey background keyed out).
-- `projects/mech1/index.html` — stand-alone three.js model viewer (GLB with running animation embedded), copied by hand from `../Projects-15-10-2026/BlenderTutorialsAI/projects/mech/mech1/web/index.html`. Don't hand-edit it. Its thumbnail `mech1.png` is a one-off 256px render of `final/hero.blend` with the floor hidden and a transparent background.
+- `projects/mech1/index.html` — stand-alone three.js model viewer (GLB with running animation embedded), copied by hand from `../Projects-15-10-2026/BlenderTutorialsAI/projects/mech/mech1/web/index.html`. One local edit: after the Animate toggle is wired up, it calls `document.getElementById("animate").click()` so the animation starts on load; reapply it after re-copying. Its thumbnail `mech1.png` is a one-off 256px render of `final/hero.blend` with the floor hidden and a transparent background.
 - `style.css` — stylesheet for `index.html`.
 - `Makefile` — build tasks. Make is the build tool for this repo.
 
