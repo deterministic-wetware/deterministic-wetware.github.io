@@ -1,8 +1,8 @@
 AI_DEFENDER_SOURCE_DIR ?= ../AIDefenderWeb/deployment
-AI_DEFENDER_DEST_DIR := ai-defender
-AI_DEFENDER_IMAGE := images/ai-defender.png
+AI_DEFENDER_DEST_DIR := projects/ai-defender
+AI_DEFENDER_IMAGE := $(AI_DEFENDER_DEST_DIR)/ai-defender.png
 SUPPLY_CART_SOURCE ?= ../../Projects-15-10-2026/BlenderWithAI/out/supply_cart/viewer.html
-SUPPLY_CART_DEST := supply-cart/index.html
+SUPPLY_CART_DEST := projects/supply-cart/index.html
 
 .PHONY: build run update-ai-defender update-supply-cart
 
@@ -17,8 +17,8 @@ else
 	google-chrome "file://$(CURDIR)/index.html"
 endif
 
-# Replace ai-defender with the built AI Defender deployment, then copy its
-# hash-named ship sprite to a stable path for index.html.
+# Replace projects/ai-defender with the built AI Defender deployment, then copy its
+# hash-named ship sprite to a stable thumbnail path for index.html.
 # make on Windows may run recipes in cmd.exe, so use PowerShell there.
 
 update-ai-defender:
@@ -35,7 +35,7 @@ else
 endif
 
 # Copy the stand-alone supply cart model viewer (three.js page with the GLB
-# embedded) to supply-cart/index.html.
+# embedded) to projects/supply-cart/index.html.
 
 update-supply-cart:
 ifeq ($(OS),Windows_NT)

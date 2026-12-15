@@ -5,17 +5,17 @@ Static GitHub Pages site for Deterministic Wetware.
 ## Layout
 
 - `index.html` — landing page (Articles, Games).
-- `ai-defender/` — prebuilt game bundle (Vite output with hashed asset names). Don't hand-edit it; refresh it with `make update-ai-defender`.
-- `supply-cart/index.html` — stand-alone three.js model viewer (GLB embedded), copied from `../../Projects-15-10-2026/BlenderWithAI/out/supply_cart/viewer.html`. Don't hand-edit it; refresh it with `make update-supply-cart` (override with `SUPPLY_CART_SOURCE=...`).
+- `projects/ai-defender/` — prebuilt game bundle (Vite output with hashed asset names). Don't hand-edit it; refresh it with `make update-ai-defender`. Its thumbnail `ai-defender.png` is copied from `assets/Ship-*.png` by the same target.
+- `projects/supply-cart/index.html` — stand-alone three.js model viewer (GLB embedded), copied from `../../Projects-15-10-2026/BlenderWithAI/out/supply_cart/viewer.html`. Don't hand-edit it; refresh it with `make update-supply-cart` (override with `SUPPLY_CART_SOURCE=...`). Its thumbnail `supply-cart.png` is a one-off 256px image cut from the model's `previews_tex/look_hero.png` (grey background keyed out).
+- `projects/mech1/index.html` — stand-alone three.js model viewer (GLB with running animation embedded), copied by hand from `../Projects-15-10-2026/BlenderTutorialsAI/projects/mech/mech1/web/index.html`. Don't hand-edit it. Its thumbnail `mech1.png` is a one-off 256px render of `final/hero.blend` with the floor hidden and a transparent background.
 - `style.css` — stylesheet for `index.html`.
-- `images/` — site images. `ai-defender.png` is copied from `ai-defender/assets/Ship-*.png` by `make update-ai-defender`. `supply-cart.png` is a one-off 256px thumbnail cut from the model's `previews_tex/look_hero.png` (grey background keyed out).
 - `Makefile` — build tasks. Make is the build tool for this repo.
 
 ## Building
 
 Files are served as-is; make only runs maintenance tasks.
 
-Replace `ai-defender/` with `../AIDefenderWeb/deployment` (override with `AI_DEFENDER_SOURCE_DIR=...`):
+Replace `projects/ai-defender/` with `../AIDefenderWeb/deployment` (override with `AI_DEFENDER_SOURCE_DIR=...`):
 
 ```sh
 make update-ai-defender
@@ -26,5 +26,5 @@ make update-ai-defender
 
 ## Conventions
 
-- Agent memories live in `.claude/memory/` — read `.claude/memory/MEMORY.md` at session start and save new memories there.
-- Temporary files go in `.claude/tmp/` (gitignored).
+- Agent memories live in `agents/memory/` — read `agents/memory/MEMORY.md` at session start and save new memories there.
+- Temporary files go in `agents/tmp/` (gitignored).

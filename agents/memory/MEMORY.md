@@ -1,0 +1,3 @@
+- [Storage locations](storage-locations.md) — memories go in agents/memory, temp files in agents/tmp
+- [Blank line after comments](blank-line-after-comments.md) — always leave an empty line between a comment and the code below it
+- [Newest projects first](newest-projects-first.md) — new projects go before older ones in index.html sidebar and cards
